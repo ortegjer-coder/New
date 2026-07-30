@@ -1,0 +1,27 @@
+{
+  "name": "flowforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An AI-assisted workflow flowchart environment: a browser-based node editor with a Claude-powered assistant that drafts, extends, and reviews workflows.",
+  "type": "module",
+  "main": "server/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.115.0"
+  },
+  "keywords": [
+    "flowchart",
+    "workflow",
+    "diagram",
+    "claude",
+    "anthropic"
+  ],
+  "license": "MIT"
+}

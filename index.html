@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlowForge — AI-assisted workflow flowcharts</title>
+  <meta name="description" content="A browser-based workflow flowchart editor with a Claude-powered assistant that drafts, edits and reviews process diagrams." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>%F0%9F%94%80</text></svg>" />
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">FlowForge</span>
+    </div>
+
+    <input id="doc-name" class="doc-name" aria-label="Workflow name" spellcheck="false" />
+
+    <div class="toolbar" role="toolbar" aria-label="Editor actions">
+      <button id="btn-undo" class="tb" title="Undo (Ctrl/Cmd+Z)" aria-label="Undo">↶</button>
+      <button id="btn-redo" class="tb" title="Redo (Ctrl/Cmd+Shift+Z)" aria-label="Redo">↷</button>
+      <span class="tb-sep" role="separator"></span>
+      <button id="btn-layout" class="tb" title="Auto-arrange (L)">Arrange</button>
+      <select id="sel-direction" class="tb-select" title="Layout direction" aria-label="Layout direction">
+        <option value="TB">Top → bottom</option>
+        <option value="LR">Left → right</option>
+      </select>
+      <button id="btn-fit" class="tb" title="Fit to screen (F)">Fit</button>
+      <span class="tb-sep" role="separator"></span>
+      <div class="menu">
+        <button id="btn-file" class="tb" aria-haspopup="true" aria-expanded="false">File ▾</button>
+        <div class="menu-list" id="file-menu" hidden>
+          <button data-action="new">New workflow</button>
+          <button data-action="sample">Load example</button>
+          <hr />
+          <button data-action="import-json">Import JSON…</button>
+          <button data-action="import-mermaid">Import Mermaid…</button>
+          <hr />
+          <button data-action="export-json">Export JSON</button>
+          <button data-action="export-mermaid">Export Mermaid</button>
+          <button data-action="export-svg">Export SVG</button>
+          <button data-action="export-png">Export PNG</button>
+        </div>
+      </div>
+      <button id="btn-theme" class="tb" title="Toggle light / dark">◐</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="palette" aria-label="Step palette">
+      <h2 class="panel-title">Steps</h2>
+      <div id="palette-list" class="palette-list"></div>
+      <p class="palette-hint">Click to add · double-click the canvas for a quick task · drag a port to connect.</p>
+    </aside>
+
+    <section class="canvas-host" id="canvas-host" aria-label="Workflow canvas"></section>
+
+    <aside class="sidebar" aria-label="Assistant and properties">
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="assistant" role="tab">Assistant</button>
+        <button class="tab" data-tab="inspector" role="tab">Inspect</button>
+        <button class="tab" data-tab="checks" role="tab">Checks <span id="checks-count" class="pill"></span></button>
+      </nav>
+
+      <div class="tab-panel is-active" data-panel="assistant">
+        <div class="assistant">
+          <div class="seg" id="mode-switch" role="group" aria-label="Assistant mode"></div>
+          <p class="mode-hint" id="mode-hint"></p>
+          <textarea id="ai-prompt" class="ai-prompt" rows="6" spellcheck="true"></textarea>
+          <div class="assistant-actions">
+            <button id="btn-assist" class="primary">Run</button>
+            <button id="btn-assist-cancel" class="ghost" hidden>Stop</button>
+            <span class="status-dot" id="ai-status" title="Assistant status"></span>
+          </div>
+          <div id="ai-output" class="ai-output" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="inspector">
+        <div id="inspector"></div>
+      </div>
+
+      <div class="tab-panel" data-panel="checks">
+        <div id="checks"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="statusbar">
+    <span id="stat-counts">0 steps · 0 connections</span>
+    <span id="stat-zoom">100%</span>
+    <span id="stat-save" class="muted">—</span>
+    <span class="spacer"></span>
+    <span class="muted">space+drag pan · wheel zoom · shift+drag multi-select</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <input type="file" id="file-input" accept=".json,.mmd,.md,.txt" hidden />
+
+  <dialog id="text-dialog" class="dialog">
+    <form method="dialog">
+      <h3 id="text-dialog-title">Paste</h3>
+      <textarea id="text-dialog-body" rows="14" spellcheck="false"></textarea>
+      <menu>
+        <button value="cancel" class="ghost">Cancel</button>
+        <button value="ok" class="primary">Import</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
